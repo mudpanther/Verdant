@@ -356,6 +356,100 @@ footer {
     </div>
   </header>
 
+  <!-- STAGE TOGGLE -->
+  <div id="stageToggle" style="margin-bottom:60px;">
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.35em;text-transform:uppercase;color:var(--sage);margin-bottom:14px;">WHERE ARE YOU RIGHT NOW?</div>
+
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:24px;" id="stageButtons">
+      <button onclick="selectStage(0)" class="stg-btn active" id="stgBtn0">
+        <span class="stg-icon">🥥</span>
+        <span class="stg-label">Germination</span>
+        <span class="stg-days">Days 1</span>
+      </button>
+      <button onclick="selectStage(1)" class="stg-btn" id="stgBtn1">
+        <span class="stg-icon">🌱</span>
+        <span class="stg-label">Seedling</span>
+        <span class="stg-days">Days 2–6</span>
+      </button>
+      <button onclick="selectStage(2)" class="stg-btn" id="stgBtn2">
+        <span class="stg-icon">💪</span>
+        <span class="stg-label">Vegetative</span>
+        <span class="stg-days">Days 7–28</span>
+      </button>
+      <button onclick="selectStage(3)" class="stg-btn" id="stgBtn3">
+        <span class="stg-icon">🌸</span>
+        <span class="stg-label">Flowering</span>
+        <span class="stg-days">Days 29–53</span>
+      </button>
+      <button onclick="selectStage(4)" class="stg-btn" id="stgBtn4">
+        <span class="stg-icon">🌊</span>
+        <span class="stg-label">Final Flush</span>
+        <span class="stg-days">Days 54–60</span>
+      </button>
+    </div>
+
+    <div id="stagePanel" style="background:var(--humus);border:1px solid rgba(107,140,66,0.2);border-radius:4px;padding:28px;position:relative;overflow:hidden;transition:all 0.3s;">
+      <div id="stageTopBar" style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--moss),var(--fern),var(--sprout));transition:background 0.4s;"></div>
+
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:20px;">
+        <div>
+          <div id="stageMeta" style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.3em;color:var(--sage);margin-bottom:4px;text-transform:uppercase;"></div>
+          <div id="stageTitle" style="font-family:'Playfair Display',serif;font-size:26px;color:var(--sun);"></div>
+        </div>
+        <div id="stageTags" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:6px;"></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" id="stageCols">
+        <div>
+          <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.25em;color:var(--sage);margin-bottom:12px;text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid rgba(107,140,66,0.15);">WHAT TO DO</div>
+          <div id="stageTasks" style="display:flex;flex-direction:column;gap:9px;"></div>
+        </div>
+        <div>
+          <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.25em;color:var(--sage);margin-bottom:12px;text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid rgba(107,140,66,0.15);">INPUTS THIS WEEK</div>
+          <div id="stageInputs" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div style="margin-top:18px;">
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.25em;color:var(--sage);margin-bottom:10px;text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid rgba(107,140,66,0.15);">WATCH FOR</div>
+            <div id="stageWatch" style="font-size:14px;font-style:italic;color:var(--parchment);line-height:1.6;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+  .stg-btn {
+    background:var(--humus);
+    border:1px solid rgba(107,140,66,0.18);
+    border-radius:4px;
+    padding:14px 8px;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+    transition:all 0.2s;
+    color:var(--parchment);
+  }
+  .stg-btn:hover { border-color:rgba(107,140,66,0.4); background:rgba(107,140,66,0.07); }
+  .stg-btn.active { border-color:var(--fern); background:rgba(107,140,66,0.13); }
+  .stg-icon { font-size:22px; line-height:1; }
+  .stg-label { font-family:'Playfair Display',serif; font-size:12px; color:var(--cream); text-align:center; }
+  .stg-btn.active .stg-label { color:var(--sprout); }
+  .stg-days { font-family:'DM Mono',monospace; font-size:9px; color:var(--sage); letter-spacing:0.1em; }
+  .stg-task { display:grid; grid-template-columns:16px 1fr; gap:8px; font-size:14px; color:var(--parchment); align-items:start; }
+  .stg-task .dot { color:var(--fern); font-size:11px; margin-top:3px; }
+  .stg-input-row { display:flex; flex-direction:column; gap:2px; padding:8px 10px; background:rgba(45,61,26,0.35); border-radius:3px; border-left:2px solid var(--fern); }
+  .stg-input-row.gold { border-left-color:var(--amber); }
+  .stg-input-name { font-size:13px; color:var(--cream); }
+  .stg-input-dose { font-family:'DM Mono',monospace; font-size:10px; color:var(--sprout); }
+  @media(max-width:580px){
+    #stageButtons { grid-template-columns:repeat(3,1fr); }
+    #stageCols { grid-template-columns:1fr; }
+    .stg-btn { padding:10px 6px; }
+    .stg-icon { font-size:18px; }
+  }
+  </style>
+
   <!-- TIMELINE -->
   <section>
     <div class="sec-head">
@@ -904,6 +998,144 @@ function go(delta) {
 }
 
 render();
+
+// ── STAGE TOGGLE ──
+const stages = [
+  {
+    meta: 'Phase 01 · Day 1',
+    title: '🥥 Germination',
+    bar: 'linear-gradient(to right,var(--moss),var(--sage))',
+    tags: [{label:'SPEED',cls:'tag-speed'}],
+    tasks: [
+      'Soak seeds in raw coconut water (50–100 mL/L) for 12 hours',
+      'Rinse gently, place between damp paper towels on a plate',
+      'Set on heat mat at 80–82°F — keep covered and dark',
+      'Check every 8–10 hrs for taproot emergence',
+      'Transplant when taproot reaches 0.5 inch — do not wait longer'
+    ],
+    inputs: [
+      {name:'Raw coconut water', dose:'50–100 mL/L seed soak · 12 hrs', gold:false},
+      {name:'Heat mat', dose:'80–82°F continuous', gold:false}
+    ],
+    watch: 'Taproot should emerge within 18–24 hours. If nothing by 36 hrs, check moisture — paper towel should be damp, not soaked.'
+  },
+  {
+    meta: 'Phase 02 · Days 2–6',
+    title: '🌱 Seedling',
+    bar: 'linear-gradient(to right,var(--moss),var(--fern))',
+    tags: [{label:'SPEED',cls:'tag-speed'},{label:'SIZE',cls:'tag-size'}],
+    tasks: [
+      'Pot into living soil: 30% worm castings, 25% compost, 20% biochar, 25% perlite',
+      'Apply mycorrhizal inoculant directly on taproot before potting',
+      'Start 20/4 light cycle — LED at 24 inches (~200 PPFD at canopy)',
+      'Water lightly at pot edges — encourage outward root search',
+      'Begin horsetail tea weekly drench — silica foundation from day one',
+      'Mist soil with 1:1000 LABS serum to activate microbiology'
+    ],
+    inputs: [
+      {name:'Mycorrhizal inoculant', dose:'Root dip at transplant', gold:true},
+      {name:'Horsetail tea', dose:'1 tbsp dried herb/L · drench', gold:false},
+      {name:'LABS serum', dose:'1:1000 · soil mist', gold:false}
+    ],
+    watch: 'First true leaves in 3–5 days. Cotyledons (round starter leaves) yellowing slightly is normal. No heavy nutrients — living soil feeds the seedling.'
+  },
+  {
+    meta: 'Phase 03 · Days 7–28',
+    title: '💪 Vegetative',
+    bar: 'linear-gradient(to right,var(--fern),var(--sprout))',
+    tags: [{label:'SPEED + SIZE',cls:'tag-both'}],
+    tasks: [
+      'Monday: malted barley tea (1 tbsp freshly ground/gal, steeped 24h) — foliar or drench',
+      'Tuesday: aloe vera foliar 1:10 + FPJ comfrey 1:500 combined spray',
+      'Wednesday: alfalfa meal tea root drench — MBT enzymes unlock triacontanol faster',
+      'Thursday: brassica sprout tea foliar 1:20 — brassinosteroid cell expansion',
+      'Friday: kelp 5 mL/L + LABS 1:1000 combined drench',
+      'Saturday: OHN 1:1000 + horsetail tea — immunity + silica',
+      'Watch for preflowers — start bat guano the MOMENT pistils appear'
+    ],
+    inputs: [
+      {name:'Malted barley tea (MBT)', dose:'1 tbsp freshly ground/gal · Mon', gold:true},
+      {name:'Brassica sprout tea', dose:'1:20 blend · foliar · Thu', gold:true},
+      {name:'Alfalfa meal tea', dose:'1 cup/gal steeped 24h · Wed drench', gold:false},
+      {name:'Kelp extract', dose:'5 mL/L · Fri drench + foliar', gold:false},
+      {name:'FPJ (comfrey)', dose:'1:500 · Tue + Fri foliar', gold:false},
+      {name:'OHN', dose:'1:1000 · Sat drench', gold:false}
+    ],
+    watch: 'Nodes should be tightening and stacking fast. Lateral branches pushing hard by week 2. Preflower pistils (white hairs) signal the transition is imminent — that is your cue for the P surge.'
+  },
+  {
+    meta: 'Phase 04 · Days 29–53',
+    title: '🌸 Flowering',
+    bar: 'linear-gradient(to right,var(--sprout),var(--sun),var(--amber))',
+    tags: [{label:'SIZE',cls:'tag-size'},{label:'SPEED',cls:'tag-speed'}],
+    tasks: [
+      'At first pistils: top-dress high-P bat guano NOW (1 tbsp/gal soil) — do not wait',
+      'Switch from FPJ to FFJ (fermented overripe banana/mango) 1:500 foliar 2×/week',
+      'Continue MBT Monday — gibberellins extend calyx development window',
+      'Continue brassica Thursday — brassinosteroids drive cell expansion',
+      'Drop RH to 45–50% — mold prevention as buds swell',
+      'Introduce UVB from week 3 of flower (not week 4) — 2–4 hrs/day',
+      'Defoliate at pistil emergence: remove fan leaves blocking lower bud sites',
+      'Stop all foliar sprays at day 54 — final 7 days clean water only'
+    ],
+    inputs: [
+      {name:'Bat guano (high-P)', dose:'1 tbsp/gal · top dress at pistils', gold:true},
+      {name:'FFJ (banana/mango)', dose:'1:500 · foliar 2×/week', gold:true},
+      {name:'MBT', dose:'1 tbsp freshly ground/gal · Mon', gold:false},
+      {name:'Brassica sprout tea', dose:'1:20 foliar · Thu', gold:false},
+      {name:'Kelp extract', dose:'5 mL/L · weekly', gold:false},
+      {name:'UVB bulb', dose:'2–4 hrs/day from week 3', gold:false}
+    ],
+    watch: 'Trichomes with jeweler\'s loupe weekly from day 40. Clear = too early. Cloudy/milky = peak THC + maximum bud size. Amber = sedation increasing, size plateauing.'
+  },
+  {
+    meta: 'Phase 05 · Days 54–60',
+    title: '🌊 Final Flush',
+    bar: 'linear-gradient(to right,var(--amber),var(--rust))',
+    tags: [{label:'HARVEST WINDOW',cls:'tag-size'}],
+    tasks: [
+      'Stop ALL inputs — plain pH-adjusted water only (6.0–6.5)',
+      'Check trichomes daily with 60× loupe',
+      'Maintain RH at 40–45% — final mold prevention window',
+      'UVB continues through day 57 — last resin push',
+      '48 hrs darkness before harvest if possible — may increase resin measurably',
+      'Harvest when 70–80% trichomes are cloudy with amber just beginning to appear'
+    ],
+    inputs: [
+      {name:'Plain water only', dose:'pH 6.0–6.5 · every 2–3 days', gold:false},
+      {name:'UVB', dose:'Through day 57 only', gold:false}
+    ],
+    watch: 'The flush window is short — 5–7 days max. Don\'t rush to harvest but don\'t let amber trichomes dominate. Smell should be at peak intensity. Pistils 80–90% orange/red.'
+  }
+];
+
+let activeStage = 0;
+
+function selectStage(i) {
+  activeStage = i;
+  document.querySelectorAll('.stg-btn').forEach((b,idx) => {
+    b.classList.toggle('active', idx === i);
+  });
+  const s = stages[i];
+  document.getElementById('stageTopBar').style.background = s.bar;
+  document.getElementById('stageMeta').textContent = s.meta;
+  document.getElementById('stageTitle').textContent = s.title;
+  document.getElementById('stageTags').innerHTML = s.tags.map(t =>
+    `<span class="tag ${t.cls}">${t.label}</span>`
+  ).join('');
+  document.getElementById('stageTasks').innerHTML = s.tasks.map(t =>
+    `<div class="stg-task"><span class="dot">◆</span><span>${t}</span></div>`
+  ).join('');
+  document.getElementById('stageInputs').innerHTML = s.inputs.map(inp =>
+    `<div class="stg-input-row${inp.gold?' gold':''}">
+      <span class="stg-input-name">${inp.name}</span>
+      <span class="stg-input-dose">${inp.dose}</span>
+    </div>`
+  ).join('');
+  document.getElementById('stageWatch').textContent = s.watch;
+}
+
+selectStage(0);
 </script>
 </body>
 </html>
