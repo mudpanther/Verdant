@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERDANT v3 — Organic Speed + Bud Size Protocol</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --soil: #181008;
+  --humus: #221608;
+  --bark: #2e1f0d;
+  --moss: #2d3d1a;
+  --sage: #4a6330;
+  --fern: #6b8c42;
+  --leaf: #8fb854;
+  --sprout: #b8d96e;
+  --sun: #e8c84a;
+  --amber: #d4923a;
+  --cream: #f0e8c8;
+  --parchment: #d4c89a;
+  --rust: #c2622a;
+  --gold: #f5d060;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--soil);
+  color: var(--cream);
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(45,61,26,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 90%, rgba(30,20,8,0.45) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+body::after {
+  content:'';
+  position:fixed;
+  inset:0;
+  opacity:0.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+}
+.page { position:relative; z-index:1; max-width:860px; margin:0 auto; padding:0 24px 80px; }
+
+/* HERO */
+.hero {
+  padding:68px 0 52px;
+  border-bottom:1px solid rgba(107,140,66,0.2);
+  margin-bottom:60px;
+}
+.eyebrow {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.4em;
+  text-transform:uppercase;
+  color:var(--sage);
+  margin-bottom:18px;
+}
+.hero-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,10vw,88px);
+  font-weight:700;
+  line-height:0.95;
+  letter-spacing:-0.02em;
+  color:var(--sprout);
+  margin-bottom:6px;
+}
+.hero-title em { font-style:italic; color:var(--gold); font-weight:400; }
+.hero-sub {
+  font-style:italic;
+  font-size:19px;
+  color:var(--parchment);
+  opacity:0.7;
+  margin-bottom:24px;
+  font-weight:300;
+}
+.badges { display:flex; gap:10px; flex-wrap:wrap; }
+.badge {
+  display:inline-block;
+  border:1px solid rgba(184,217,110,0.3);
+  border-radius:2px;
+  padding:7px 14px;
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.15em;
+  color:var(--sprout);
+  background:rgba(107,140,66,0.07);
+}
+.badge.amber {
+  border-color:rgba(232,200,74,0.3);
+  color:var(--gold);
+  background:rgba(212,146,58,0.07);
+}
+
+/* SECTIONS */
+.sec-head { display:flex; align-items:baseline; gap:14px; margin-bottom:28px; }
+.sec-num { font-family:'DM Mono',monospace; font-size:11px; color:var(--sage); letter-spacing:0.2em; flex-shrink:0; }
+.sec-title { font-family:'Playfair Display',serif; font-size:27px; font-weight:700; color:var(--sprout); }
+.sec-rule { flex:1; height:1px; background:linear-gradient(to right, rgba(107,140,66,0.3), transparent); }
+section { margin-bottom:68px; }
+
+/* TIMELINE */
+.timeline-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; margin-bottom:28px; position:relative; }
+.timeline-strip::before {
+  content:'';
+  position:absolute;
+  top:28px; left:0; right:0;
+  height:1px;
+  background:linear-gradient(to right, var(--moss), var(--sage), var(--fern), var(--sprout), var(--gold));
+  z-index:0;
+}
+.phase-block { position:relative; z-index:1; padding:0 12px 20px; }
+.phase-dot {
+  width:12px; height:12px; border-radius:50%;
+  border:2px solid var(--fern);
+  background:var(--soil);
+  margin:22px 0 14px;
+  box-shadow:0 0 10px rgba(107,140,66,0.4);
+  transition:all 0.3s;
+}
+.phase-block:hover .phase-dot { background:var(--fern); transform:scale(1.4); }
+.phase-block h3 { font-family:'Playfair Display',serif; font-size:14px; color:var(--leaf); margin-bottom:7px; }
+.t-row { display:flex; justify-content:space-between; font-size:11px; font-family:'DM Mono',monospace; margin-bottom:2px; }
+.t-old { color:var(--sage); text-decoration:line-through; opacity:0.55; }
+.t-new { color:var(--sprout); }
+.speedup {
+  margin-top:7px; display:inline-block;
+  background:rgba(184,217,110,0.1);
+  border:1px solid rgba(184,217,110,0.2);
+  padding:2px 7px; font-size:9px;
+  font-family:'DM Mono',monospace;
+  color:var(--sprout); border-radius:2px;
+}
+.speedup.gold {
+  background:rgba(232,200,74,0.1);
+  border-color:rgba(232,200,74,0.25);
+  color:var(--gold);
+}
+
+/* TRACKER */
+.tracker-shell {
+  background:var(--humus);
+  border:1px solid rgba(107,140,66,0.18);
+  border-radius:4px;
+  padding:30px;
+  margin-bottom:68px;
+  position:relative;
+  overflow:hidden;
+}
+.tracker-shell::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:3px;
+  background:linear-gradient(to right, var(--moss), var(--fern), var(--sprout), var(--sun), var(--amber));
+}
+.tracker-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; flex-wrap:wrap; gap:14px; }
+.tracker-day { font-family:'Playfair Display',serif; font-size:52px; font-weight:700; color:var(--sprout); line-height:1; }
+.tracker-day span { font-size:17px; font-style:italic; font-weight:400; color:var(--sage); margin-left:8px; }
+.day-controls { display:flex; gap:6px; flex-wrap:wrap; }
+.ctrl-btn {
+  background:rgba(107,140,66,0.09);
+  border:1px solid rgba(107,140,66,0.22);
+  color:var(--leaf);
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  padding:7px 16px;
+  cursor:pointer;
+  border-radius:2px;
+  letter-spacing:0.1em;
+  transition:all 0.2s;
+}
+.ctrl-btn:hover { background:rgba(107,140,66,0.22); color:var(--sprout); }
+.vine-track {
+  width:100%; height:6px;
+  background:rgba(45,61,26,0.55);
+  border-radius:3px; overflow:hidden;
+  margin-bottom:7px;
+}
+.vine-fill {
+  height:100%;
+  background:linear-gradient(to right, var(--moss), var(--fern), var(--sprout), var(--sun));
+  border-radius:3px;
+  transition:width 0.5s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+}
+.vine-labels {
+  display:flex; justify-content:space-between;
+  font-family:'DM Mono',monospace; font-size:9px;
+  color:var(--sage); margin-bottom:22px; letter-spacing:0.1em;
+}
+.phase-info-box { border-left:3px solid var(--fern); padding-left:20px; }
+.pib-phase {
+  font-family:'DM Mono',monospace; font-size:9px;
+  letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--sage); margin-bottom:3px;
+}
+.pib-title { font-family:'Playfair Display',serif; font-size:21px; color:var(--sun); margin-bottom:14px; }
+.task-entries { display:flex; flex-direction:column; gap:7px; }
+.task-entry { display:grid; grid-template-columns:18px 1fr; gap:9px; align-items:start; font-size:15px; color:var(--parchment); }
+.task-entry .bullet { color:var(--fern); margin-top:3px; font-size:12px; }
+.task-entry .tag {
+  display:inline-block;
+  font-family:'DM Mono',monospace; font-size:9px;
+  letter-spacing:0.15em; padding:1px 6px;
+  border-radius:2px; margin-left:6px;
+  vertical-align:middle;
+}
+.tag-size { background:rgba(212,146,58,0.15); border:1px solid rgba(212,146,58,0.3); color:var(--amber); }
+.tag-speed { background:rgba(184,217,110,0.1); border:1px solid rgba(184,217,110,0.2); color:var(--sprout); }
+.tag-both { background:rgba(232,200,74,0.1); border:1px solid rgba(232,200,74,0.25); color:var(--gold); }
+
+/* ARSENAL */
+.arsenal-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.ar-card {
+  background:var(--humus);
+  border:1px solid rgba(107,140,66,0.14);
+  border-radius:4px; padding:22px;
+  transition:border-color 0.3s;
+}
+.ar-card:hover { border-color:rgba(107,140,66,0.35); }
+.ar-card-title {
+  font-family:'Playfair Display',serif; font-size:17px;
+  color:var(--sun); margin-bottom:14px; padding-bottom:11px;
+  border-bottom:1px solid rgba(107,140,66,0.14);
+  display:flex; align-items:center; gap:9px;
+}
+.ar-items { display:flex; flex-direction:column; gap:13px; }
+.ar-item-name { font-size:14px; font-weight:400; color:var(--cream); margin-bottom:2px; }
+.ar-item-dose { font-family:'DM Mono',monospace; font-size:10px; color:var(--sprout); margin-bottom:3px; }
+.ar-item-why { font-size:12px; font-style:italic; color:var(--sage); line-height:1.4; }
+.ar-item-tags { display:flex; gap:5px; margin-top:4px; flex-wrap:wrap; }
+.pill {
+  display:inline-block; font-family:'DM Mono',monospace;
+  font-size:8px; letter-spacing:0.15em;
+  padding:2px 7px; border-radius:2px;
+}
+.pill-speed { background:rgba(143,184,84,0.12); border:1px solid rgba(143,184,84,0.25); color:var(--leaf); }
+.pill-size { background:rgba(212,146,58,0.12); border:1px solid rgba(212,146,58,0.28); color:var(--amber); }
+.pill-star { background:rgba(232,200,74,0.12); border:1px solid rgba(232,200,74,0.3); color:var(--gold); }
+
+/* PROTOCOL TABLE */
+.proto-wrap { overflow-x:auto; }
+.proto-table { width:100%; border-collapse:collapse; font-size:13px; min-width:580px; }
+.proto-table thead tr { border-bottom:2px solid rgba(107,140,66,0.28); }
+.proto-table th {
+  font-family:'DM Mono',monospace; font-size:9px;
+  letter-spacing:0.28em; text-transform:uppercase;
+  color:var(--sage); padding:0 14px 11px 0; text-align:left; font-weight:400;
+}
+.proto-table td { padding:12px 14px 12px 0; border-bottom:1px solid rgba(45,61,26,0.5); vertical-align:top; color:var(--parchment); }
+.proto-table tr:hover td { background:rgba(45,61,26,0.25); }
+.compound-name { font-style:italic; color:var(--sun); font-size:14px; }
+.dose-val { font-family:'DM Mono',monospace; font-size:10px; color:var(--sprout); }
+.ob-badge {
+  display:inline-block; border:1px solid rgba(184,217,110,0.28);
+  border-radius:2px; padding:1px 6px;
+  font-family:'DM Mono',monospace; font-size:8px;
+  letter-spacing:0.18em; color:var(--sprout); text-transform:uppercase;
+}
+
+/* ENV */
+.env-row { display:grid; grid-template-columns:repeat(3,1fr); gap:11px; margin-bottom:11px; }
+.env-tile {
+  background:var(--humus); border:1px solid rgba(107,140,66,0.14);
+  border-radius:4px; padding:17px 15px;
+}
+.env-val { font-family:'Playfair Display',serif; font-size:28px; color:var(--sprout); line-height:1; margin-bottom:4px; }
+.env-unit { font-family:'DM Mono',monospace; font-size:9px; color:var(--sage); letter-spacing:0.13em; margin-bottom:5px; }
+.env-label { font-size:12px; color:var(--cream); margin-bottom:3px; }
+.env-note { font-size:11px; font-style:italic; color:var(--sage); }
+
+/* BUILD */
+.build-cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.build-cat { background:var(--humus); border:1px solid rgba(107,140,66,0.14); border-radius:4px; padding:19px; }
+.build-cat-title {
+  font-family:'DM Mono',monospace; font-size:9px;
+  letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--sage); margin-bottom:13px; padding-bottom:9px;
+  border-bottom:1px solid rgba(107,140,66,0.14);
+}
+.build-row {
+  display:flex; justify-content:space-between; align-items:baseline;
+  padding:5px 0; border-bottom:1px dotted rgba(107,140,66,0.11); font-size:12px;
+}
+.build-row:last-child { border-bottom:none; }
+.build-row .bn { color:var(--parchment); }
+.build-row .bc { font-family:'DM Mono',monospace; font-size:10px; color:var(--gold); }
+
+/* FRONTIER */
+.frontier-panel {
+  background:linear-gradient(135deg, var(--bark), var(--humus));
+  border:1px solid rgba(184,217,110,0.1);
+  border-radius:4px; padding:34px; position:relative; overflow:hidden;
+}
+.frontier-panel::before {
+  content:'UNCHARTED TERRITORY';
+  position:absolute; top:18px; right:22px;
+  font-family:'DM Mono',monospace; font-size:8px; letter-spacing:0.4em;
+  color:rgba(184,217,110,0.1);
+}
+.frontier-panel h2 { font-family:'Playfair Display',serif; font-size:30px; color:var(--gold); font-weight:700; margin-bottom:5px; }
+.fp-sub { font-style:italic; color:var(--sage); font-size:14px; margin-bottom:26px; }
+.frontier-entries { display:flex; flex-direction:column; gap:20px; }
+.fe { display:grid; grid-template-columns:38px 1fr; gap:14px; align-items:start; }
+.fe-icon {
+  width:38px; height:38px; border-radius:50%;
+  border:1px solid rgba(232,200,74,0.22);
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; background:rgba(232,200,74,0.05); flex-shrink:0;
+}
+.fe-title { font-family:'Playfair Display',serif; font-size:16px; color:var(--gold); margin-bottom:4px; }
+.fe-body { font-size:13px; color:var(--sage); line-height:1.6; font-style:italic; }
+
+footer {
+  text-align:center; padding-top:30px;
+  border-top:1px solid rgba(107,140,66,0.14);
+  font-family:'DM Mono',monospace; font-size:9px;
+  letter-spacing:0.22em; color:var(--sage);
+}
+
+@media (max-width:640px) {
+  .timeline-strip { grid-template-columns:1fr 1fr; }
+  .arsenal-grid { grid-template-columns:1fr; }
+  .env-row { grid-template-columns:1fr 1fr; }
+  .build-cols { grid-template-columns:1fr; }
+  .tracker-top { flex-direction:column; align-items:flex-start; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="eyebrow">Organic Acceleration Protocol — v3.0 — Bud Size + Speed Edition</div>
+    <div class="hero-title">VERD<em>ANT</em></div>
+    <div class="hero-sub">Bigger buds. Shorter time. Nothing synthetic.</div>
+    <div class="badges">
+      <span class="badge">TARGET: 60 DAYS</span>
+      <span class="badge">100% ORGANIC</span>
+      <span class="badge amber">BUD SIZE STACK ACTIVE</span>
+      <span class="badge amber">MALTED BARLEY PROTOCOL</span>
+    </div>
+  </header>
+
+  <!-- TIMELINE -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">01 —</span>
+      <span class="sec-title">Compressed Timeline</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="timeline-strip">
+      <div class="phase-block">
+        <div class="phase-dot"></div>
+        <h3>Germination</h3>
+        <div class="t-row"><span class="t-old">5–7 days</span></div>
+        <div class="t-row"><span class="t-new">18–24 hrs</span></div>
+        <span class="speedup">5× faster</span>
+      </div>
+      <div class="phase-block">
+        <div class="phase-dot"></div>
+        <h3>Seedling</h3>
+        <div class="t-row"><span class="t-old">2 weeks</span></div>
+        <div class="t-row"><span class="t-new">4–5 days</span></div>
+        <span class="speedup">3× faster</span>
+      </div>
+      <div class="phase-block">
+        <div class="phase-dot"></div>
+        <h3>Vegetative</h3>
+        <div class="t-row"><span class="t-old">4–8 weeks</span></div>
+        <div class="t-row"><span class="t-new">2–3 weeks</span></div>
+        <span class="speedup">2.5× faster</span>
+      </div>
+      <div class="phase-block">
+        <div class="phase-dot"></div>
+        <h3>Flower + Size</h3>
+        <div class="t-row"><span class="t-old">8–12 weeks</span></div>
+        <div class="t-row"><span class="t-new">5–6 weeks</span></div>
+        <span class="speedup gold">2× + bigger</span>
+      </div>
+    </div>
+    <div style="background:var(--humus);border:1px solid rgba(212,146,58,0.18);border-radius:4px;padding:18px 22px;font-size:14px;color:var(--sage);font-style:italic;border-left:3px solid var(--amber);">
+      <strong style="color:var(--gold);font-style:normal;">New in v3:</strong> Malted barley tea alternates with brassica sprout tea on a 3-day rotation, hitting gibberellin + brassinosteroid + cytokinin + enzyme pathways simultaneously. Bat guano P:K surge starts at first pistils — not after. Silica from horsetail tea builds cell walls thick enough to physically hold heavier bud weight.
+    </div>
+  </section>
+
+  <!-- DAY TRACKER -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">02 —</span>
+      <span class="sec-title">Daily Field Journal</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="tracker-shell">
+      <div class="tracker-top">
+        <div>
+          <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.3em;color:var(--sage);margin-bottom:4px;">CURRENT DAY</div>
+          <div class="tracker-day" id="dayNum">1 <span>of 60</span></div>
+        </div>
+        <div class="day-controls">
+          <button class="ctrl-btn" onclick="go(-7)">−7 days</button>
+          <button class="ctrl-btn" onclick="go(-1)">← Prev</button>
+          <button class="ctrl-btn" onclick="go(1)">Next →</button>
+          <button class="ctrl-btn" onclick="go(7)">+7 days</button>
+        </div>
+      </div>
+      <div class="vine-track">
+        <div class="vine-fill" id="vineF" style="width:1.7%"></div>
+      </div>
+      <div class="vine-labels">
+        <span>SEED</span>
+        <span id="pct">2%</span>
+        <span>HARVEST</span>
+      </div>
+      <div class="phase-info-box" id="phaseBox"></div>
+    </div>
+  </section>
+
+  <!-- ORGANIC ARSENAL -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">03 —</span>
+      <span class="sec-title">Organic Arsenal</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="arsenal-grid">
+
+      <div class="ar-card">
+        <div class="ar-card-title">🌾 Natural PGRs — Speed</div>
+        <div class="ar-items">
+          <div>
+            <div class="ar-item-name">Coconut water (raw)</div>
+            <div class="ar-item-dose">50–100 mL/L seed soak · 12 hrs</div>
+            <div class="ar-item-why">Natural zeatin cytokinin breaks dormancy. The organic bone meal moment.</div>
+            <div class="ar-item-tags"><span class="pill pill-speed">SPEED</span></div>
+          </div>
+          <div>
+            <div class="ar-item-name">Kelp extract (Ascophyllum)</div>
+            <div class="ar-item-dose">5 mL/L foliar + drench weekly</div>
+            <div class="ar-item-why">Highest natural cytokinin source. Drives node compression and explosive branching.</div>
+            <div class="ar-item-tags"><span class="pill pill-speed">SPEED</span><span class="pill pill-size">SIZE</span></div>
+          </div>
+          <div>
+            <div class="ar-item-name">Alfalfa meal tea</div>
+            <div class="ar-item-dose">1 cup/gal · steep 24h · weekly drench</div>
+            <div class="ar-item-why">Triacontanol + nitrogen + growth sterols. Measurable metabolic rate increase.</div>
+            <div class="ar-item-tags"><span class="pill pill-speed">SPEED</span></div>
+          </div>
+          <div>
+            <div class="ar-item-name">Fresh aloe vera gel</div>
+            <div class="ar-item-dose">1:10 dilution · foliar 3×/week</div>
+            <div class="ar-item-why">Triacontanol + auxins + enzymes. Raw inner gel only — heat destroys activity.</div>
+            <div class="ar-item-tags"><span class="pill pill-speed">SPEED</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-card">
+        <div class="ar-card-title">🌰 Bud Size Stack — New</div>
+        <div class="ar-items">
+          <div>
+            <div class="ar-item-name">Malted barley tea (MBT)</div>
+            <div class="ar-item-dose">1 tbsp freshly ground per gallon · steep 24–48h · Mon/Thu foliar or drench</div>
+            <div class="ar-item-why">Gibberellins + cytokinins + amylase/protease enzymes. Unlocks alfalfa triacontanol faster. Fresh-ground only — enzymes degrade within 48 hrs.</div>
+            <div class="ar-item-tags"><span class="pill pill-star">SPEED + SIZE</span></div>
+          </div>
+          <div>
+            <div class="ar-item-name">Brassica sprout tea</div>
+            <div class="ar-item-dose">Sprout 3–4 days · blend 1:20 water · Mon/Thu alternate</div>
+            <div class="ar-item-why">Highest natural brassinosteroid source. Drives cell expansion — physically makes each calyx larger.</div>
+            <div class="ar-item-tags"><span class="pill pill-size">SIZE</span></div>
+          </div>
+          <div>
+            <div class="ar-item-name">High-P bat guano</div>
+            <div class="ar-item-dose">Top dress 1 tbsp/gal soil · at first pistils</div>
+            <div class="ar-item-why">Fastest organic phosphorus surge. Start at pistil emergence — not after — so buds form large from day one of flower.</div>
+            <div class="ar-item-tags"><span class="pill pill-size">SIZE</span></div>
+          </div>
+          <div>
+            <div class="ar-item-name">Horsetail (Equisetum) tea</div>
+            <div class="ar-item-dose">1 tbsp dried herb/L · weekly drench in veg</div>
+            <div class="ar-item-why">Organic silica source. Builds cell walls thick enough to physically support heavier bud weight. Most organic growers skip this entirely.</div>
+            <div class="ar-item-tags"><span class="pill pill-size">SIZE</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-card">
+        <div class="ar-card-title">🦠 Microbial Stack</div>
+        <div class="ar-items">
+          <div>
+            <div class="ar-item-name">Mycorrhizal inoculant</div>
+            <div class="ar-item-dose">Root dip at transplant</div>
+            <div class="ar-item-why">Root surface ×100–1000×. Plant can feed faster than root mass alone allows.</div>
+            <div class="ar-item-tags"><span class="pill pill-speed">SPEED</span><span class="pill pill-size">SIZE</span></div>
+          </div>
+          <div>
+            <div class="ar-item-name">Bacillus subtilis</div>
+            <div class="ar-item-dose">Weekly root drench</div>
+            <div class="ar-item-why">Solubilizes locked phosphorus in soil. More P uptake = faster flowering trigger + bigger buds.</div>
+            <div class="ar-item-tags"><span class="pill pill-size">SIZE</span></div>
+          </div>
+          <div>
+            <div class="ar-item-name">LABS serum (DIY)</div>
+            <div class="ar-item-dose">1:1000 · weekly soil drench</div>
+            <div class="ar-item-why">Rice water + milk ferment. Speeds organic matter decomposition into plant-ready nutrients.</div>
+            <div class="ar-item-tags"><span class="pill pill-speed">SPEED</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-card">
+        <div class="ar-card-title">☀️ KNF Ferments</div>
+        <div class="ar-items">
+          <div>
+            <div class="ar-item-name">FPJ — Fermented Plant Juice</div>
+            <div class="ar-item-dose">Comfrey or nettle · 1:500 foliar · veg 2×/week</div>
+            <div class="ar-item-why">Concentrated cytokinin + growth hormones from living tissue. Pairs with MBT for compounded effect.</div>
+            <div class="ar-item-tags"><span class="pill pill-speed">SPEED</span></div>
+          </div>
+          <div>
+            <div class="ar-item-name">FFJ — Fermented Fruit Juice</div>
+            <div class="ar-item-dose">Overripe banana/mango · 1:500 foliar · flower 2×/week</div>
+            <div class="ar-item-why">Sugar flush + enzyme complex. Feeds bud swell and aroma terpene production in flower.</div>
+            <div class="ar-item-tags"><span class="pill pill-size">SIZE</span></div>
+          </div>
+          <div>
+            <div class="ar-item-name">OHN — Oriental Herbal Nutrient</div>
+            <div class="ar-item-dose">Garlic + ginger + cinnamon · 1:1000 weekly</div>
+            <div class="ar-item-why">Immune activation + systemic metabolic accelerant. Defense-on reduces energy spent on stress response.</div>
+            <div class="ar-item-tags"><span class="pill pill-speed">SPEED</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROTOCOL TABLE -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">04 —</span>
+      <span class="sec-title">Weekly Rotation Schedule</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="proto-wrap">
+    <table class="proto-table">
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Input</th>
+          <th>Dose / Method</th>
+          <th>Stage</th>
+          <th>Target</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dose-val">MON</span></td>
+          <td><span class="compound-name">Malted barley tea</span></td>
+          <td><span class="dose-val">1 tbsp/gal · foliar or drench</span></td>
+          <td><span class="ob-badge">VEG + FLOWER</span></td>
+          <td>Gibberellin + enzyme surge</td>
+        </tr>
+        <tr>
+          <td><span class="dose-val">TUE</span></td>
+          <td><span class="compound-name">FPJ (comfrey) + aloe foliar</span></td>
+          <td><span class="dose-val">1:500 FPJ + 1:10 aloe · combined</span></td>
+          <td><span class="ob-badge">VEG</span></td>
+          <td>Cytokinin + triacontanol</td>
+        </tr>
+        <tr>
+          <td><span class="dose-val">WED</span></td>
+          <td><span class="compound-name">Alfalfa meal tea</span></td>
+          <td><span class="dose-val">1 cup/gal · root drench</span></td>
+          <td><span class="ob-badge">VEG</span></td>
+          <td>Triacontanol + nitrogen (MBT enzymes unlock it faster)</td>
+        </tr>
+        <tr>
+          <td><span class="dose-val">THU</span></td>
+          <td><span class="compound-name">Brassica sprout tea</span></td>
+          <td><span class="dose-val">1:20 blend · foliar</span></td>
+          <td><span class="ob-badge">VEG + FLOWER</span></td>
+          <td>Brassinosteroid — cell expansion</td>
+        </tr>
+        <tr>
+          <td><span class="dose-val">FRI</span></td>
+          <td><span class="compound-name">Kelp extract + LABS</span></td>
+          <td><span class="dose-val">5 mL/L kelp + 1:1000 LABS · drench</span></td>
+          <td><span class="ob-badge">ALL</span></td>
+          <td>Cytokinin + microbial activation</td>
+        </tr>
+        <tr>
+          <td><span class="dose-val">SAT</span></td>
+          <td><span class="compound-name">OHN + horsetail tea</span></td>
+          <td><span class="dose-val">1:1000 OHN + 1 tbsp/L horsetail · drench</span></td>
+          <td><span class="ob-badge">ALL</span></td>
+          <td>Immunity + silica cell wall fortification</td>
+        </tr>
+        <tr>
+          <td><span class="dose-val">SUN</span></td>
+          <td><span class="compound-name">FFJ (flower) / plain water (veg)</span></td>
+          <td><span class="dose-val">1:500 FFJ foliar · flower weeks only</span></td>
+          <td><span class="ob-badge">FLOWER</span></td>
+          <td>Sugar + enzyme flush for bud swell</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ENVIRONMENT -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">05 —</span>
+      <span class="sec-title">Environment Targets</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="env-row">
+      <div class="env-tile">
+        <div class="env-val">20/4</div>
+        <div class="env-unit">light / dark</div>
+        <div class="env-label">Light Cycle</div>
+        <div class="env-note">Autos peak at 20 hrs synthesis time.</div>
+      </div>
+      <div class="env-tile">
+        <div class="env-val">80°F</div>
+        <div class="env-unit">canopy temp</div>
+        <div class="env-label">Day Temperature</div>
+        <div class="env-note">Peak enzyme window. 72°F at night.</div>
+      </div>
+      <div class="env-tile">
+        <div class="env-val">65%</div>
+        <div class="env-unit">relative humidity</div>
+        <div class="env-label">Veg RH</div>
+        <div class="env-note">Drop to 45% at first pistils.</div>
+      </div>
+    </div>
+    <div class="env-row">
+      <div class="env-tile">
+        <div class="env-val">1200</div>
+        <div class="env-unit">ppm CO₂</div>
+        <div class="env-label">CO₂ Enrichment</div>
+        <div class="env-note">Organic CO₂ bag or yeast+sugar bottle.</div>
+      </div>
+      <div class="env-tile">
+        <div class="env-val">6.2</div>
+        <div class="env-unit">pH · living soil</div>
+        <div class="env-label">Soil pH</div>
+        <div class="env-note">Microbes + MBT enzymes work best at 6.0–6.5.</div>
+      </div>
+      <div class="env-tile">
+        <div class="env-val">UVB</div>
+        <div class="env-unit">from week 3 of flower</div>
+        <div class="env-label">Earlier UVB Trigger</div>
+        <div class="env-note">Week 3 not week 4. More sites ripen together.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILD LIST -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">06 —</span>
+      <span class="sec-title">Full Source List</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="build-cols">
+      <div class="build-cat">
+        <div class="build-cat-title">Organic Inputs</div>
+        <div class="build-row"><span class="bn">Worm castings (20 lb)</span><span class="bc">~$25</span></div>
+        <div class="build-row"><span class="bn">Kelp extract</span><span class="bc">~$18</span></div>
+        <div class="build-row"><span class="bn">Alfalfa meal (5 lb)</span><span class="bc">~$10</span></div>
+        <div class="build-row"><span class="bn">Whole malted barley (2 lb)</span><span class="bc">~$6</span></div>
+        <div class="build-row"><span class="bn">Broccoli/radish seeds for sprouting</span><span class="bc">~$5</span></div>
+        <div class="build-row"><span class="bn">High-P bat guano</span><span class="bc">~$15</span></div>
+        <div class="build-row"><span class="bn">Dried horsetail herb</span><span class="bc">~$8</span></div>
+        <div class="build-row"><span class="bn">Mycorrhizal inoculant</span><span class="bc">~$20</span></div>
+        <div class="build-row"><span class="bn">Biochar (charged)</span><span class="bc">~$20</span></div>
+        <div class="build-row"><span class="bn">Raw aloe vera plant</span><span class="bc">~$8</span></div>
+        <div class="build-row"><span class="bn">Raw coconut water</span><span class="bc">~$4</span></div>
+        <div class="build-row"><span class="bn">Comfrey / nettle (dried)</span><span class="bc">~$8</span></div>
+        <div class="build-row"><span class="bn">Brown sugar (ferments)</span><span class="bc">~$4</span></div>
+        <div class="build-row"><span class="bn">Overripe banana/mango</span><span class="bc">~$2</span></div>
+        <div class="build-row"><span class="bn">Garlic + ginger (OHN)</span><span class="bc">~$5</span></div>
+      </div>
+      <div class="build-cat">
+        <div class="build-cat-title">Equipment</div>
+        <div class="build-row"><span class="bn">4×4 grow tent</span><span class="bc">~$80</span></div>
+        <div class="build-row"><span class="bn">Full-spectrum LED</span><span class="bc">~$200</span></div>
+        <div class="build-row"><span class="bn">UVB reptile T5 bulb (6%)</span><span class="bc">~$30</span></div>
+        <div class="build-row"><span class="bn">Inline fan + carbon filter</span><span class="bc">~$70</span></div>
+        <div class="build-row"><span class="bn">Organic CO₂ bag</span><span class="bc">~$25</span></div>
+        <div class="build-row"><span class="bn">Temp/humidity controller</span><span class="bc">~$40</span></div>
+        <div class="build-row"><span class="bn">Dual-outlet timer</span><span class="bc">~$15</span></div>
+        <div class="build-row"><span class="bn">pH pen</span><span class="bc">~$30</span></div>
+        <div class="build-row"><span class="bn">Coffee grinder (barley)</span><span class="bc">~$15</span></div>
+        <div class="build-row"><span class="bn">Sprouting tray/jar</span><span class="bc">~$8</span></div>
+        <div class="build-row"><span class="bn">Jeweler's loupe (60×)</span><span class="bc">~$12</span></div>
+        <div class="build-row" style="border-top:1px solid rgba(107,140,66,0.2);margin-top:8px;padding-top:8px;">
+          <span class="bn" style="color:var(--gold);">Total approx.</span>
+          <span class="bc" style="color:var(--gold);">~$620</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRONTIER -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">07 —</span>
+      <span class="sec-title">The Frontier</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="frontier-panel">
+      <h2>What Hasn't Been Done</h2>
+      <div class="fp-sub">The true 10× is somewhere in here. Nobody's cracked it yet.</div>
+      <div class="frontier-entries">
+        <div class="fe">
+          <div class="fe-icon">🧬</div>
+          <div>
+            <div class="fe-title">Malted barley + brassica timing optimization</div>
+            <div class="fe-body">The 3-day MBT / brassica alternation is theoretically sound but has never been systematically tested for speed + bud size outcomes simultaneously. The exact timing window — how many hours after MBT to apply brassica for maximum receptor synergy — is completely unknown. This is your experiment.</div>
+          </div>
+        </div>
+        <div class="fe">
+          <div class="fe-icon">🌾</div>
+          <div>
+            <div class="fe-title">Grain sprouting stage and gibberellin content</div>
+            <div class="fe-body">Gibberellin content in malted barley peaks at a specific point in the malting process — around 3–4 days of germination at 60°F. Most homebrew malt goes much further. Using barley at exactly peak gibberellin content, then immediately drying and grinding, has never been mapped for plant growth applications.</div>
+          </div>
+        </div>
+        <div class="fe">
+          <div class="fe-icon">🔬</div>
+          <div>
+            <div class="fe-title">Florigen induction via KNF stacking</div>
+            <div class="fe-body">Whether specific KNF ferment combinations — particularly FPJ from plants with high FT protein expression — can induce florigen signaling earlier in autoflowering genetics is untested. If the answer is yes, you'd be triggering flowering 5–7 days earlier with no loss in bud development time.</div>
+          </div>
+        </div>
+        <div class="fe">
+          <div class="fe-icon">💡</div>
+          <div>
+            <div class="fe-title">Silica + brassinosteroid synergy for structural bud support</div>
+            <div class="fe-body">Horsetail silica + brassinosteroids from brassica sprouts may act synergistically — silica builds the walls, brassinosteroids drive expansion within them. Nobody has measured whether pre-loading silica before applying brassica tea produces larger calyxes than either alone. That's a 4-week experiment worth running.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>VERDANT v3.0 — 100% Organic · Autoflowering Genetics · Malted Barley + Brassica Protocol — Verify local law before cultivation</footer>
+</div>
+
+<script>
+const TOTAL = 60;
+let day = 1;
+
+const phases = [
+  {
+    range: [1, 1],
+    label: 'GERMINATION',
+    title: '🥥 Coconut Water Activation',
+    tasks: [
+      { text: 'Soak seeds in raw coconut water (50–100 mL/L) 12 hrs — natural zeatin cytokinin breaks dormancy', tags: ['speed'] },
+      { text: 'Warm water rinse, transfer to damp paper towel between plates', tags: [] },
+      { text: 'Heat mat at 80–82°F — enzyme activity peaks here', tags: ['speed'] },
+      { text: 'Dark and covered — moisture + warmth is the signal, not light', tags: [] },
+      { text: 'Taproot emerges in 18–24 hrs. Transplant at 0.5 inch', tags: ['speed'] }
+    ]
+  },
+  {
+    range: [2, 6],
+    label: 'SEEDLING',
+    title: '🌱 Root Establishment',
+    tasks: [
+      { text: 'Pot into living soil: 30% worm castings, 25% compost, 20% biochar, 25% perlite/pumice', tags: [] },
+      { text: 'Apply mycorrhizal inoculant directly on taproot before potting', tags: ['both'] },
+      { text: '20/4 light cycle begins — LED at 24 inches, ~200 PPFD', tags: ['speed'] },
+      { text: 'Begin horsetail tea weekly drench — silica cell wall foundation from day one', tags: ['size'] },
+      { text: 'Mist soil with 1:1000 LABS serum to activate microbiology', tags: ['speed'] },
+      { text: 'Target RH 70%, Temp 77°F. No heavy nutrients yet.' , tags: [] }
+    ]
+  },
+  {
+    range: [7, 9],
+    label: 'EARLY VEG',
+    title: '🌿 PGR Stack Goes Live',
+    tasks: [
+      { text: 'Monday: first malted barley tea (1 tbsp freshly ground per gallon, steeped 24h) — foliar or drench', tags: ['both'] },
+      { text: 'Tuesday: aloe vera foliar (1:10 dilution) — triacontanol + auxin complex', tags: ['speed'] },
+      { text: 'Wednesday: alfalfa meal tea root drench — MBT enzymes unlock triacontanol faster now', tags: ['speed'] },
+      { text: 'Thursday: brassica sprout tea foliar (sprouts at 3–4 days) — brassinosteroid cell expansion starts', tags: ['size'] },
+      { text: 'Friday: kelp 5 mL/L + LABS 1:1000 combined drench', tags: ['speed'] },
+      { text: 'Saturday: OHN 1:1000 + horsetail tea 1 tbsp/L — immunity + silica', tags: ['size'] }
+    ]
+  },
+  {
+    range: [10, 28],
+    label: 'FULL VEGETATIVE',
+    title: '💪 Maximum Growth Rate',
+    tasks: [
+      { text: 'Full weekly rotation active: MBT Mon · Brassica Thu · Kelp+LABS Fri · OHN+Horsetail Sat', tags: ['both'] },
+      { text: 'FPJ (comfrey) foliar Tue + Fri at 1:500 — cytokinin flood for node compression', tags: ['speed'] },
+      { text: 'CO₂ organic bag positioned inside tent — target 1000–1200 ppm', tags: ['speed'] },
+      { text: 'Silica loading continues weekly — building wall thickness before flower structural demand', tags: ['size'] },
+      { text: 'Watch for preflowers — autos can flip any day now. Start bat guano the moment pistils appear.', tags: ['size'] },
+      { text: 'pH all inputs to 6.2. Soil microbes + MBT enzymes work best at 6.0–6.5', tags: [] }
+    ]
+  },
+  {
+    range: [29, 35],
+    label: 'FLOWER — EARLY',
+    title: '🌸 Pistil Emergence — Size Window Opens',
+    tasks: [
+      { text: 'First pistils visible: top-dress bat guano NOW (1 tbsp/gal soil) — P surge at bud formation, not after', tags: ['size'] },
+      { text: 'Switch from FPJ to FFJ (fermented overripe banana/mango) 1:500 foliar 2×/week', tags: ['size'] },
+      { text: 'Continue MBT Monday — gibberellins extend calyx development window', tags: ['both'] },
+      { text: 'Continue brassica Thursday — brassinosteroids drive cell expansion as buds form', tags: ['size'] },
+      { text: 'Drop RH to 50% — mold prevention starts now', tags: [] },
+      { text: 'UVB from week 3 of flower (not week 4) — earlier resin trigger = more sites mature together', tags: ['both'] },
+      { text: 'Defoliation: remove fan leaves blocking lower bud sites — redirect energy upward', tags: ['size'] }
+    ]
+  },
+  {
+    range: [36, 53],
+    label: 'FLOWER — PEAK',
+    title: '🏔️ Bud Swell Phase',
+    tasks: [
+      { text: 'FFJ foliar 2×/week continues — sugar + enzyme complex feeds active bud development', tags: ['size'] },
+      { text: 'Kelp weekly — cytokinins extend cell division window past normal cutoff', tags: ['size'] },
+      { text: 'MBT Monday — gibberellins from barley continue calyx enlargement through week 7', tags: ['size'] },
+      { text: 'Brassica Thursday — brassinosteroids push final expansion of established calyx sites', tags: ['size'] },
+      { text: 'Drop RH to 43–47% — buds are dense now, air movement critical', tags: [] },
+      { text: 'UVB 3–4 hrs/day — maximum resin production window', tags: ['both'] },
+      { text: 'Check trichomes weekly with 60× loupe — milky = peak size and THC', tags: [] }
+    ]
+  },
+  {
+    range: [54, 60],
+    label: 'FINAL FLUSH',
+    title: '🌊 Clean Finish',
+    tasks: [
+      { text: 'Stop all inputs at day 54 — plain pH-adjusted water only for final 7 days', tags: [] },
+      { text: 'Trichome check daily — cloudy/milky = maximum size + potency, amber = sedation effect increasing', tags: [] },
+      { text: 'RH 40–45% — final mold prevention window', tags: [] },
+      { text: 'UVB continues through day 57 — last push for resin', tags: ['size'] },
+      { text: 'Harvest when 70–80% of trichomes are cloudy white with some amber appearing', tags: [] },
+      { text: '48hr darkness before harvest if possible — may increase resin by a measurable margin', tags: ['size'] }
+    ]
+  }
+];
+
+function getPhase(d) {
+  return phases.find(p => d >= p.range[0] && d <= p.range[1]) || phases[phases.length - 1];
+}
+
+function tagHTML(tags) {
+  return tags.map(t => {
+    if (t === 'speed') return '<span class="tag tag-speed">SPEED</span>';
+    if (t === 'size') return '<span class="tag tag-size">SIZE</span>';
+    if (t === 'both') return '<span class="tag tag-both">SPEED + SIZE</span>';
+    return '';
+  }).join('');
+}
+
+function render() {
+  document.getElementById('dayNum').innerHTML = `${day} <span>of ${TOTAL}</span>`;
+  const pct = Math.max(2, Math.round((day / TOTAL) * 100));
+  document.getElementById('vineF').style.width = pct + '%';
+  document.getElementById('pct').textContent = pct + '%';
+
+  const p = getPhase(day);
+  document.getElementById('phaseBox').innerHTML = `
+    <div class="pib-phase">${p.label}</div>
+    <div class="pib-title">${p.title}</div>
+    <div class="task-entries">
+      ${p.tasks.map(t => `
+        <div class="task-entry">
+          <span class="bullet">◆</span>
+          <span>${t.text}${tagHTML(t.tags)}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function go(delta) {
+  day = Math.max(1, Math.min(TOTAL, day + delta));
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
